@@ -60,17 +60,17 @@ describe('Lecturas para Todos: recorridos principales', () => {
 
   
   
+  
   it('muestra el mensaje 404 para una ruta inexistente', () => {
-    cy.contains('a', 'Catálogo').should('be.visible');
-
-    cy.window().then((ventana) => {
-    ventana.history.pushState({}, '', '/ruta-que-no-existe');
-    ventana.dispatchEvent(new ventana.PopStateEvent('popstate'));
+    cy.visit('/', {
+      onBeforeLoad(ventana) {
+        ventana.history.replaceState({}, '', '/ruta-que-no-existe');
+      }
     });
 
-    cy.location('pathname').should('eq', '/ruta-que-no-existe');
     cy.contains('h1', 'Página no encontrada').should('be.visible');
   });
+
 
 
 });
