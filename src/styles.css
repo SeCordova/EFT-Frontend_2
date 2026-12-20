@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply antialiased; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #cf8f52; outline-offset: 3px; }
+}
+@layer components {
+  .btn-primary { @apply bg-forest hover:bg-emerald-800 text-white font-bold px-5 py-3 rounded-xl transition inline-block; }
+  .btn-light { @apply bg-white text-ink hover:bg-amber-100 font-bold px-5 py-3 rounded-xl transition inline-flex gap-3; }
+  .btn-outline-light { @apply border border-white/50 hover:bg-white/10 text-white font-bold px-5 py-3 rounded-xl transition inline-flex; }
+  .eyebrow { @apply text-xs uppercase tracking-[.2em] text-forest font-black; }
+  .page-title { @apply text-3xl sm:text-4xl font-black tracking-tight; }
+  .page-wrap { @apply max-w-7xl mx-auto px-5 sm:px-8 py-12; }
+  .field { @apply w-full block border border-stone-300 rounded-xl px-4 py-3 mt-2 bg-white text-ink focus:border-forest; }
+  .label-text { @apply text-sm font-bold text-ink; }
+  .badge-soft { @apply bg-emerald-50 text-forest font-bold text-xs px-3 py-2 rounded-full; }
+  .metric { @apply rounded-2xl bg-white border border-stone-200 p-5; }
+  .metric span { @apply block text-sm text-slate-500; }
+  .metric strong { @apply block text-3xl font-black mt-2; }
+  .link-back { @apply font-bold text-forest hover:underline inline-block; }
+}

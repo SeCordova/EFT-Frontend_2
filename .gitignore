@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.cypress-cache/
+cypress/videos/
+cypress/screenshots/
+.env
+.env.local
+.DS_Store

@@ -1,0 +1,59 @@
+name: Validacion de calidad
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  unidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:coverage
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura-jest
+          path: coverage/
+          if-no-files-found: ignore
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Verificar servidor y ejecutar Cypress
+        shell: bash
+        run: |
+          npm run dev > vite.log 2>&1 &
+          ready=0
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:5173/ > /dev/null; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat vite.log
+            exit 1
+          fi
+          npm run cy:run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-cypress
+          path: |
+            cypress/screenshots/
+            cypress/videos/
+            vite.log
+          if-no-files-found: ignore
