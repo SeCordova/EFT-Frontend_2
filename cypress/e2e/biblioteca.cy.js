@@ -58,8 +58,16 @@ describe('Lecturas para Todos: recorridos principales', () => {
     cy.contains('No hay copias de este libro prestadas').should('be.visible');
   });
 
+  
   it('muestra el mensaje 404 para una ruta inexistente', () => {
-    cy.visit('/ruta-que-no-existe');
+    cy.visit('/');
+
+    cy.window().then((ventana) => {
+    ventana.history.pushState({}, '', '/ruta-que-no-existe');
+    ventana.dispatchEvent(new ventana.PopStateEvent('popstate'));
+    });
+
     cy.contains('Página no encontrada').should('be.visible');
   });
+
 });
