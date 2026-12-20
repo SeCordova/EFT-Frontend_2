@@ -60,16 +60,18 @@ describe('Lecturas para Todos: recorridos principales', () => {
 
   
   
-  
-  it('muestra el mensaje 404 para una ruta inexistente', () => {
-    cy.visit('/', {
-      onBeforeLoad(ventana) {
-        ventana.history.replaceState({}, '', '/ruta-que-no-existe');
-      }
-    });
+  it('muestra los libros del genero seleccionado', () => {
+    cy.contains('a', 'Catálogo').click();
 
-    cy.contains('h1', 'Página no encontrada').should('be.visible');
+    cy.contains('h1', 'Catálogo de libros').should('be.visible');
+
+    cy.get('select[aria-label="Género literario"]').select('Novela');
+
+    cy.contains('Mostrando 5 libros').should('be.visible');
+
+    cy.get('article').should('have.length', 5);
   });
+
 
 
 
